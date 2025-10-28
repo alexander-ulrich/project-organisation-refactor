@@ -1,0 +1,289 @@
+type: collection.insomnia.rest/5.0
+name: project-organisation refactor
+meta:
+  id: wrk_ca19aa8b1889470ea5d9e98f53143071
+  created: 1761659197915
+  modified: 1761665487820
+  description: ""
+collection:
+  - name: users
+    meta:
+      id: fld_b91aedd00e034f2a9c6711afe50411e2
+      created: 1761641384736
+      modified: 1761641581035
+      sortKey: -1761641400061
+      description: ""
+    children:
+      - url: http://localhost:8080/users
+        name: getAllUsers
+        meta:
+          id: req_187e46b7d69b449d96b67b167fe3add4
+          created: 1761291872805
+          modified: 1761659441059
+          isPrivate: false
+          description: ""
+          sortKey: -1761641391058
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.2
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/users
+        name: registerUser
+        meta:
+          id: req_d64d0ea8dcf14e04bf517809dfefd93e
+          created: 1761640836500
+          modified: 1761664582411
+          isPrivate: false
+          description: ""
+          sortKey: -1761641390958
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"firstName": "John",
+            	"lastName": "Doe",
+            	"email": "johnDoe@mail.com",
+            	"password": "abc123"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.6.2
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/users/6900de5e13c00f5b1866e3d0
+        name: updateUser
+        meta:
+          id: req_57172c8100b343eba9b93a2fd7ae56b7
+          created: 1761659507728
+          modified: 1761664753282
+          isPrivate: false
+          description: ""
+          sortKey: -1761641390858
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"firstName": "Joe",
+            	"lastName": "Schmoe",
+            	"email": "joeSchmoe@mail.com",
+            	"password": "def456"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.6.2
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/users/6900cb1a56e3de1230370a4b
+        name: deleteUser
+        meta:
+          id: req_9d7b405830484ac2aad8cb991f2ac68c
+          created: 1761659527092
+          modified: 1761664552148
+          isPrivate: false
+          description: ""
+          sortKey: -1761641390758
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.2
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/users/6900dda013c00f5b1866e3c7
+        name: getUserById
+        meta:
+          id: req_d2d1b5caf25d4bf7ab56bbf602651710
+          created: 1761664681769
+          modified: 1761664708186
+          isPrivate: false
+          description: ""
+          sortKey: -1761641391008
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.2
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+  - name: posts
+    meta:
+      id: fld_1159a38894c247f3868ff1037c9edcf8
+      created: 1761641399961
+      modified: 1761641399961
+      sortKey: -1761641399961
+      description: ""
+    children:
+      - url: http://localhost:8080/posts
+        name: getAllPosts
+        meta:
+          id: req_98262c04d99b431283645d05bb43ac6c
+          created: 1761641403848
+          modified: 1761659452419
+          isPrivate: false
+          description: ""
+          sortKey: -1761641403848
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.2
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/posts/6900e0fa89f6c6219b245b24
+        name: getPostById
+        meta:
+          id: req_f38e5b07cf5043bda9458cee446117f6
+          created: 1761641436450
+          modified: 1761665296978
+          isPrivate: false
+          description: ""
+          sortKey: -1761641397453
+        method: GET
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.2
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/posts
+        name: createPost
+        meta:
+          id: req_2185502926624144a3e39b20b71d7712
+          created: 1761641449901
+          modified: 1761665103242
+          isPrivate: false
+          description: ""
+          sortKey: -1761641394255.5
+        method: POST
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"title": "My second Post",
+            	"content": "content of my second post",
+            	"userId": "6900de5e13c00f5b1866e3d0"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.6.2
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/posts/6900e05789f6c6219b245b19
+        name: updatePost
+        meta:
+          id: req_9c9f105beb11495aad1cfde018887f1a
+          created: 1761641518396
+          modified: 1761665198060
+          isPrivate: false
+          description: ""
+          sortKey: -1761641392656.75
+        method: PUT
+        body:
+          mimeType: application/json
+          text: |-
+            {
+            	"title": "My second Post (updated)",
+            	"content": "content of my updated post",
+            	"userId": "6900de5e13c00f5b1866e3d0"
+            }
+        headers:
+          - name: Content-Type
+            value: application/json
+          - name: User-Agent
+            value: insomnia/11.6.2
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+      - url: http://localhost:8080/posts/6900e05789f6c6219b245b19
+        name: deletePost
+        meta:
+          id: req_98dd45555b41482aadad99035931759e
+          created: 1761641559158
+          modified: 1761665262471
+          isPrivate: false
+          description: ""
+          sortKey: -1761641391857.375
+        method: DELETE
+        headers:
+          - name: User-Agent
+            value: insomnia/11.6.2
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+          rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_1d48cf713c1b4a1c9afc12e4e6f14f38
+    created: 1761291872802
+    modified: 1761291872802
+environments:
+  name: Base Environment
+  meta:
+    id: env_d5126dc01fdc498b99fb2a7374e03187
+    created: 1761291872801
+    modified: 1761291872801
+    isPrivate: false
