@@ -24,6 +24,10 @@
     "#db": {
       "development": "./src/db/index.ts",
       "default": "./dist/db/index.js"
+    },
+    "#middlewares": {
+      "development": "./src/middlewares/index.ts",
+      "default": "./dist/middlewares/index.js"
     }
   },
   "scripts": {

@@ -8,9 +8,11 @@ const getUsers: RequestHandler = async (req, res) => {
     res.json(users);
   } catch (error: unknown) {
     if (error instanceof Error) {
-      res.status(500).json({ message: error.message });
+      // res.status(500).json({ message: error.message });
+      throw new Error(error.message, { cause: error.cause || 500 });
     } else {
-      res.status(500).json({ message: 'An unknown error occurred' });
+      // res.status(500).json({ message: 'An unknown error occurred' });
+      throw new Error('An unknown error occurred', { cause: 500 });
     }
   }
 };
@@ -19,16 +21,21 @@ const createUser: RequestHandler = async (req, res) => {
   try {
     const { firstName, lastName, email, password, isActive } = req.body as UserType;
     if (!firstName || !lastName || !email || !password)
-      return res.status(400).json({ error: 'firstName, lastName, email, and password are required' });
+      //return res.status(400).json({ error: 'firstName, lastName, email, and password are required' });
+      throw new Error('firstName, lastName, email, and password are required', { cause: 400 });
     const found = await User.findOne({ email });
-    if (found) return res.status(400).json({ error: 'User already exists' });
+    if (found)
+      //return res.status(400).json({ error: 'User already exists' });
+      throw new Error('User already exists', { cause: 400 });
     const user = await User.create<UserType>({ firstName, lastName, email, password, isActive });
     res.json(user);
   } catch (error: unknown) {
     if (error instanceof Error) {
-      res.status(500).json({ message: error.message });
+      // res.status(500).json({ message: error.message });
+      throw new Error(error.message, { cause: error.cause || 500 });
     } else {
-      res.status(500).json({ message: 'An unknown error occurred' });
+      // res.status(500).json({ message: 'An unknown error occurred' });
+      throw new Error('An unknown error occurred', { cause: 500 });
     }
   }
 };
@@ -39,13 +46,17 @@ const getUserById: RequestHandler = async (req, res) => {
       params: { id }
     } = req;
     const user = await User.findById(id);
-    if (!user) return res.status(404).json({ error: 'User not found' });
+    if (!user)
+      //return res.status(404).json({ error: 'User not found' });
+      throw new Error('User not found', { cause: 404 });
     res.json(user);
   } catch (error: unknown) {
     if (error instanceof Error) {
-      res.status(500).json({ message: error.message });
+      // res.status(500).json({ message: error.message });
+      throw new Error(error.message, { cause: error.cause || 500 });
     } else {
-      res.status(500).json({ message: 'An unknown error occurred' });
+      // res.status(500).json({ message: 'An unknown error occurred' });
+      throw new Error('An unknown error occurred', { cause: 500 });
     }
   }
 };
@@ -58,9 +69,12 @@ const updateUser: RequestHandler = async (req, res) => {
     } = req;
     const { firstName, lastName, email } = body as UserType;
     if (!firstName || !lastName || !email)
-      return res.status(400).json({ error: 'firstName, lastName, and email are required' });
+      //return res.status(400).json({ error: 'firstName, lastName, email, and password are required' });
+      throw new Error('firstName, lastName, email, and password are required', { cause: 400 });
     const user = await User.findById(id);
-    if (!user) return res.status(404).json({ error: 'User not found' });
+    if (!user)
+      //return res.status(404).json({ error: 'User not found' });
+      throw new Error('User not found', { cause: 404 });
     user.firstName = firstName;
     user.lastName = lastName;
     user.email = email;
@@ -68,9 +82,11 @@ const updateUser: RequestHandler = async (req, res) => {
     res.json(user);
   } catch (error: unknown) {
     if (error instanceof Error) {
-      res.status(500).json({ message: error.message });
+      // res.status(500).json({ message: error.message });
+      throw new Error(error.message, { cause: error.cause || 500 });
     } else {
-      res.status(500).json({ message: 'An unknown error occurred' });
+      // res.status(500).json({ message: 'An unknown error occurred' });
+      throw new Error('An unknown error occurred', { cause: 500 });
     }
   }
 };
@@ -81,13 +97,17 @@ const deleteUser: RequestHandler = async (req, res) => {
       params: { id }
     } = req;
     const user = await User.findByIdAndDelete(id);
-    if (!user) return res.status(404).json({ error: 'User not found' });
+    if (!user)
+      //return res.status(404).json({ error: 'User not found' });
+      throw new Error('User not found', { cause: 404 });
     res.json({ message: 'User deleted' });
   } catch (error: unknown) {
     if (error instanceof Error) {
-      res.status(500).json({ message: error.message });
+      // res.status(500).json({ message: error.message });
+      throw new Error(error.message, { cause: error.cause || 500 });
     } else {
-      res.status(500).json({ message: 'An unknown error occurred' });
+      // res.status(500).json({ message: 'An unknown error occurred' });
+      throw new Error('An unknown error occurred', { cause: 500 });
     }
   }
 };
